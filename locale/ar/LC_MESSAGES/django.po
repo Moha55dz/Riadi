@@ -1,0 +1,296 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-02-14 11:30+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Level"
+msgstr "المستوى"
+
+msgid "Day Streak"
+msgstr "سلسلة الأيام"
+
+msgid "Longest"
+msgstr "الأطول"
+
+msgid "Badges"
+msgstr "الأوسمة"
+
+msgid "Achievements Unlocked"
+msgstr "الإنجازات المفتوحة"
+
+msgid "Sessions"
+msgstr "الجلسات"
+
+msgid "Completed"
+msgstr "مكتملة"
+
+msgid "Personalized Plan"
+msgstr "خطة مخصصة"
+
+msgid "Start Practice"
+msgstr "ابدأ التدريب"
+
+msgid "Target Area"
+msgstr "المنطقة المستهدفة"
+
+msgid "Focus"
+msgstr "تركيز"
+
+msgid "Focus Area"
+msgstr "منطقة التركيز"
+
+msgid "Skill Mastery"
+msgstr "إتقان المهارات"
+
+msgid "Common Mistakes"
+msgstr "أخطاء شائعة"
+
+msgid "Recent Badges"
+msgstr "الأوسمة الأخيرة"
+
+msgid "times"
+msgstr "مرات"
+
+msgid "All caught up!"
+msgstr "لقد انتهيت من كل شيء!"
+
+msgid "Great job. Ready for random practice?"
+msgstr "عمل رائع. هل أنت مستعد للتدريب العشوائي؟"
+
+msgid "Practice random skills"
+msgstr "تدرب على مهارات عشوائية"
+
+msgid "No badges earned yet."
+msgstr "لم يتم كسب أي أوسمة بعد."
+
+msgid "Diagnostic Assessment Complete"
+msgstr "اكتمل التقييم التشخيصي"
+
+msgid "Great job! We've analyzed your performance across {{ total_questions }} questions."
+msgstr "عمل رائع! لقد قمنا بتحليل أدائك عبر {{ total_questions }} سؤالًا."
+
+msgid "Accuracy"
+msgstr "الدقة"
+
+msgid "Average Speed"
+msgstr "متوسط السرعة"
+
+msgid "{{ avg_time }}s"
+msgstr "{{ avg_time }} ثانية"
+
+msgid "per question"
+msgstr "لكل سؤال"
+
+msgid "Total time:"
+msgstr "الوقت الإجمالي:"
+
+msgid "seconds"
+msgstr "ثواني"
+
+msgid "Assessment Focus"
+msgstr "تركيز التقييم"
+
+msgid "Algebraic Thinking"
+msgstr "التفكير الجبري"
+
+msgid "Patterns: {{ errors|length|default:0 }} specific areas identified for growth."
+msgstr "الأنماط: تم تحديد {{ errors|length|default:0 }} منطقة معينة للنمو."
+
+msgid "Cognitive Pattern Analysis"
+msgstr "تحليل الأنماط المعرفية"
+
+msgid "Identified {{ error.count }} time{{ error.count|pluralize }}"
+msgstr "تم تحديده {{ error.count }} مرة"
+
+msgid "See your study plan for help with this."
+msgstr "راجع خطتك الدراسية للحصول على مساعدة في هذا الأمر."
+
+msgid "Review Needed"
+msgstr "بحاجة لمراجعة"
+
+msgid "Flawless Logic!"
+msgstr "منطق سليم!"
+
+msgid "No consistent error patterns were detected. Excellent work!"
+msgstr "لم يتم الكشف عن أي أنماط أخطاء ثابتة. عمل ممتاز!"
+
+msgid "Continue to Study Plan"
+msgstr "الاستمرار إلى خطة الدراسة"
+
+msgid "First Steps"
+msgstr "الخطوات الأولى"
+
+msgid "Awarded for your first correct answer!"
+msgstr "تمنح لأول إجابة صحيحة لك!"
+
+msgid "Diagnostic Finisher"
+msgstr "مُنهي التقييم"
+
+msgid "Awarded for completing your first diagnostic test."
+msgstr "تمنح لإكمال أول تقييم تشخيصي لك."
+
+msgid "Week Warrior"
+msgstr "محارب الأسبوع"
+
+msgid "Maintain a 7-day practice streak."
+msgstr "حافظ على استمرارية التدريب لمدة 7 أيام."
+
+msgid "Skill Master"
+msgstr "سيد المهارة"
+
+msgid "Master an entire skill with 100% accuracy."
+msgstr "اتقن مهارة كاملة بدقة 100%."
+
+msgid "Perfect Score"
+msgstr "درجة كاملة"
+
+msgid "Get every question right in a 20-question session."
+msgstr "أجب على كل الأسئلة بشكل صحيح في جلسة من 20 سؤالًا."
+msgid "Solving Two-Step Equations"
+msgstr "حل المعادلات ذات الخطوتين"
+
+msgid "Solving One-Step Equations"
+msgstr "حل المعادلات ذات الخطوة الواحدة"
+
+msgid "Solving for x"
+msgstr "حل لـ x"
+
+msgid "Practice"
+msgstr "تدريب"
+
+msgid "Need a Hint?"
+msgstr "هل تحتاج مساعدة؟"
+
+msgid "Check Answer"
+msgstr "تحقق من الإجابة"
+
+msgid "Next Question"
+msgstr "السؤال التالي"
+
+msgid "Math practice"
+msgstr "تدريب رياضيات"
+
+msgid "Dashboard"
+msgstr "لوحة القيادة"
+
+msgid "Logout"
+msgstr "تسجيل خروج"
+
+msgid "Login"
+msgstr "تسجيل دخول"
+
+msgid "Sign Up"
+msgstr "إنشاء حساب"
+
+msgid "Moalmi"
+msgstr "معلمي"
+
+msgid "Welcome to Moalmi"
+msgstr "مرحبًا بك في معلمي"
+
+msgid "Your AI-powered personal math tutor. Master mathematics with personalized study plans and adaptive exercises."
+msgstr "معلم الرياضيات الشخصي المدعوم بالذكاء الاصطناعي. أتقن الرياضيات مع خطط دراسية مخصصة وتمارين تكيفية."
+
+msgid "Start Diagnostic Test"
+msgstr "ابدأ الاختبار التشخيصي"
+
+msgid "My Dashboard"
+msgstr "لوحة قيادتي"
+
+msgid "Get Started"
+msgstr "ابدأ الآن"
+
+msgid "Target Weaknesses"
+msgstr "استهدف نقاط الضعف"
+
+msgid "Identify gaps in your knowledge with our smart diagnostic engine."
+msgstr "حدد الفجوات في معرفتك باستخدام محرك التشخيص الذكي لدينا."
+
+msgid "Weekly Plans"
+msgstr "خطط أسبوعية"
+
+msgid "Get personalized study schedules adapted to your learning pace."
+msgstr "احصل على جداول دراسية مخصصة تتكيف مع وتيرة تعلمك."
+
+msgid "Track Progress"
+msgstr "تتبع التقدم"
+
+msgid "Visualize your improvement and earn badges as you master new skills."
+msgstr "تخيل تحسنك واكسب الشارات مع اتقان مهارات جديدة."
+
+msgid "Moalmi. AI Math Tutor."
+msgstr "معلمي. معلم الرياضيات المدعوم بالذكاء الاصطناعي."
+
+msgid "Calculation Error"
+msgstr "خطأ في الحساب"
+
+msgid "Sign Error"
+msgstr "خطأ في الإشارة"
+
+msgid "Inverse Operation Error"
+msgstr "خطأ في العملية العكسية"
+
+msgid "Term Movement Error"
+msgstr "خطأ في نقل الحدود"
+msgid "High Contrast"
+msgstr "تباين عالٍ"
+
+msgid "Large Text"
+msgstr "نص كبير"
+
+msgid "Create Account"
+msgstr "إنشاء حساب"
+
+msgid "Join Moalmi and start mastering math"
+msgstr "انضم إلى معلمي وابدأ في إتقان الرياضيات"
+
+msgid "Create My Account"
+msgstr "إنشاء حسابي"
+
+msgid "Already have an account?"
+msgstr "هل لديك حساب بالفعل؟"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Welcome Back"
+msgstr "مرحباً بعودتك"
+
+msgid "Sign in to continue your learning journey"
+msgstr "سجل الدخول لمواصلة رحلتك التعليمية"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Don't have an account?"
+msgstr "ليس لديك حساب؟"
+
+msgid "Sign up"
+msgstr "إنشاء حساب"
+
+msgid "Excellent!"
+msgstr "ممتاز!"
+
+msgid "Not quite..."
+msgstr "ليس تماماً..."
+
+msgid "Explanation"
+msgstr "الشرح"
+
+msgid "Back to Dashboard"
+msgstr "العودة إلى لوحة القيادة"
+
+msgid "Next Question"
+msgstr "السؤال التالي"

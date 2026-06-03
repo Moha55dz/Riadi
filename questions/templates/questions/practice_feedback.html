@@ -1,0 +1,43 @@
+{% load i18n %}
+<div
+    class="bg-white p-8 rounded-2xl shadow-xl border-2 {% if is_correct %}border-green-500{% else %}border-red-500{% endif %}">
+    <div class="flex items-center mb-6">
+        {% if is_correct %}
+        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center me-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <h2 class="text-3xl font-black text-green-700">ممتاز!</h2>
+        {% else %}
+        <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center me-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </div>
+        <h2 class="text-3xl font-black text-red-700">المحاولة غير صحيحة...</h2>
+        {% endif %}
+    </div>
+
+    <div class="mb-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
+        <p class="text-sm font-semibold text-gray-500 uppercase tracking-widest mb-2">الشرح</p>
+        <p class="text-lg text-gray-800 leading-relaxed">{{ explanation }}</p>
+    </div>
+
+    <div class="flex justify-between items-center mt-10">
+        <a href="{% url 'dashboard' %}" class="text-gray-600 hover:text-indigo-600 font-semibold transition-colors">
+            &larr; العودة إلى لوحة التحكم
+        </a>
+        <a href="{% url 'practice_session' %}"
+            class="px-10 py-4 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-700 shadow-xl hover:shadow-indigo-200 transition-all transform active:scale-95">
+            السؤال التالي &rarr;
+        </a>
+    </div>
+</div>
+
+{% if is_correct %}
+<script>
+    // Optional: confetti or sound effect for excitement
+    console.log("Correct answer!");
+</script>
+{% endif %}

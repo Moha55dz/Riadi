@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Acceptable Use Policy" %} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4">
+    <div class="glass-card p-8 rounded-3xl premium-shadow">
+        <h1 class="text-3xl font-bold mb-8 text-gray-900">{% trans "Acceptable Use Policy" %}</h1>
+
+        <div class="prose prose-indigo max-w-none text-gray-600 space-y-6">
+            <p>{% trans "This acceptable use policy sets out the content standards that apply when you upload content to
+                our site, make contact with other users on our site, link to our site, or interact with our site in any
+                other way." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">Prohibited Uses</h2>
+            <p>{% trans "You may use our site only for lawful purposes. You may not use our site in any way that
+                breaches any applicable local, national or international law or regulation." %}</p>
+
+            <p class="pt-8 text-sm italic">{% trans "Last updated: March 2026" %}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

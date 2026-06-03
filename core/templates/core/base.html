@@ -1,0 +1,171 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_current_language_bidi as LANGUAGE_BIDI %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}رياضي - معلم الرياضيات الذكي{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'core/img/favicon.png' %}">
+    <script>
+        // Prevent FOUC by reading preferences from LocalStorage immediately
+        (function() {
+            try {
+                if (localStorage.getItem('highContrast') === 'true') {
+                    document.documentElement.classList.add('high-contrast');
+                }
+                if (localStorage.getItem('largeText') === 'true') {
+                    document.documentElement.classList.add('large-text');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap');
+
+        :root {
+            --brand-primary: #4F46E5;
+            --brand-primary-soft: rgba(79, 70, 229, 0.1);
+            --brand-mint: #10B981;
+            --brand-slate: #1E293B;
+            --brand-glass: rgba(255, 255, 255, 0.8);
+            --brand-glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #f8fafc, #f1f5f9);
+            scroll-behavior: smooth;
+        }
+
+        [dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass-card {
+            background: var(--brand-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--brand-glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .premium-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .hover-lift {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+    <script src="{% static 'core/js/accessibility.js' %}"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen antialiased">
+    <nav class="sticky top-0 z-50 glass-card bg-indigo-600/90 text-white border-b border-indigo-500/20 py-1">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="{% url 'home' %}" class="text-2xl font-bold tracking-tight text-white flex items-center">
+                <span
+                    class="bg-white text-indigo-600 w-8 h-8 rounded-lg flex items-center justify-center me-2 shadow-inner">ر</span>
+                رياضي
+            </a>
+            <div class="flex items-center gap-4">
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <div id="nav-links"
+                    class="hidden md:flex items-center gap-x-6 absolute md:static top-full start-0 w-full md:w-auto bg-indigo-600 md:bg-transparent p-4 md:p-0 shadow-lg md:shadow-none">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard' %}"
+                        class="block text-sm font-semibold hover:text-indigo-200 transition">لوحة
+                        التحكم</a>
+                    <div
+                        class="flex items-center px-3 py-1 bg-white/10 rounded-full border border-white/10 my-2 md:my-0">
+                        <span class="text-xs font-medium">{{ user.username }}</span>
+                    </div>
+                    <form action="{% url 'logout' %}" method="post" class="inline">
+                        {% csrf_token %}
+                        <button type="submit" class="text-sm font-medium opacity-80 hover:opacity-100 transition">تسجيل
+                            الخروج</button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}"
+                        class="block text-sm font-semibold hover:text-indigo-200 transition">تسجيل
+                        الدخول</a>
+                    <a href="{% url 'register' %}"
+                        class="block md:inline-block bg-white text-indigo-600 px-4 py-1.5 rounded-full text-sm font-bold shadow-lg shadow-indigo-900/20 hover:bg-indigo-50 transition my-2 md:my-0 text-center">أنشئ
+                        حساباً</a>
+                    {% endif %}
+
+                    <!-- Accessibility Toggles removed -->
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="container mx-auto px-4 py-4 md:py-8 flex-grow">
+        {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+            <div
+                class="p-4 mb-2 rounded {% if message.tags == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}\">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="mt-auto py-8 border-t border-gray-100 bg-white/50 backdrop-blur-md">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-sm font-medium text-gray-500 mb-6">
+                <a href="{% url 'privacy_policy' %}" class="hover:text-indigo-600 transition-colors">Privacy Policy</a>
+                <a href="{% url 'terms_of_service' %}" class="hover:text-indigo-600 transition-colors">Terms of
+                    Service</a>
+                <a href="{% url 'cookie_policy' %}" class="hover:text-indigo-600 transition-colors">Cookie Policy</a>
+                <a href="{% url 'acceptable_use_policy' %}" class="hover:text-indigo-600 transition-colors">Acceptable
+                    Use Policy</a>
+            </div>
+            <p class="text-xs text-gray-400">
+                &copy; 2026 رياضي - {% trans "AI Math Tutor. All rights reserved." %}
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

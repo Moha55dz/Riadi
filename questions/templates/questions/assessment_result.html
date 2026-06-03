@@ -1,0 +1,84 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">اكتمل التقييم المستقل!</h2>
+        <p class="text-gray-600">عمل رائع! لقد قمنا بتحليل أدائك وتحديث إحصائياتك في لوحة التحكم.</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Accuracy -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">الدقة</h3>
+            <div class="flex items-end space-x-2 rtl:space-x-reverse">
+                <span class="text-4xl font-bold text-indigo-600">{{ accuracy|floatformat:0 }}%</span>
+                <span class="text-gray-400 mb-1">({{ correct_count }}/{{ total_questions }})</span>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-2 mt-4">
+                <div class="bg-indigo-600 h-2 rounded-full" style="--w: {{ accuracy|default:0 }}%; width: var(--w);">
+                </div>
+            </div>
+        </div>
+
+        <!-- Speed -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">متوسط السرعة</h3>
+            <div class="flex items-end space-x-2 rtl:space-x-reverse">
+                <span class="text-4xl font-bold text-blue-600">{{ avg_time }} ثانية</span>
+                <span class="text-gray-400 mb-1">لكل سؤال</span>
+            </div>
+            <p class="text-xs text-gray-400 mt-4">الوقت الإجمالي: {{ total_time|default:0 }} ثانية</p>
+        </div>
+    </div>
+
+    <!-- Error Analysis -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
+            <h3 class="font-bold text-gray-800">تحليل الأنماط المعرفية</h3>
+        </div>
+        <div class="p-6">
+            {% if errors %}
+            <div class="space-y-4">
+                {% for error in errors %}
+                <div class="flex items-center justify-between p-4 bg-orange-50 border border-orange-100 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center me-4">
+                            <i class="fa-solid fa-triangle-exclamation text-orange-600"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-orange-900">{{ error.name }}</div>
+                            <div class="text-sm text-orange-700">تكرر {{ error.count }} مرة</div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-8">
+                <div class="text-green-500 text-5xl mb-4"><i class="fa-solid fa-party-horn"></i></div>
+                <h4 class="font-bold text-gray-900">أداء مثالي!</h4>
+                <p class="text-gray-600">لم يتم اكتشاف تركيز على أخطاء معينة.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Action -->
+    <div class="text-center pb-8">
+        <a href="{% url 'dashboard' %}"
+            class="inline-block px-8 py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition transform hover:scale-105 shadow-lg shadow-indigo-200">
+            العودة للوحة التحكم
+        </a>
+    </div>
+</div>
+{% endblock %}

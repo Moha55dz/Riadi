@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Privacy Policy" %} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4">
+    <div class="glass-card p-8 rounded-3xl premium-shadow">
+        <h1 class="text-3xl font-bold mb-8 text-gray-900">{% trans "Privacy Policy" %}</h1>
+
+        <div class="prose prose-indigo max-w-none text-gray-600 space-y-6">
+            <p>{% trans "Your privacy is important to us. It is Moalmi's policy to respect your privacy regarding any
+                information we may collect from you across our website." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">1. Information we collect</h2>
+            <p>{% trans "We only ask for personal information when we truly need it to provide a service to you. We
+                collect it by fair and lawful means, with your knowledge and consent." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">2. Use of Information</h2>
+            <p>{% trans "We use collected information to provide and improve our educational services, track progress,
+                and personalize the learning experience." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">3. Data Retention</h2>
+            <p>{% trans "We only retain collected information for as long as necessary to provide you with your
+                requested service." %}</p>
+
+            <p class="pt-8 text-sm italic">{% trans "Last updated: March 2026" %}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

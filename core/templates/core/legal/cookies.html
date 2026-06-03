@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Cookie Policy" %} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4">
+    <div class="glass-card p-8 rounded-3xl premium-shadow">
+        <h1 class="text-3xl font-bold mb-8 text-gray-900">{% trans "Cookie Policy" %}</h1>
+
+        <div class="prose prose-indigo max-w-none text-gray-600 space-y-6">
+            <p>{% trans "This is the Cookie Policy for Moalmi, accessible from our website." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">What Are Cookies</h2>
+            <p>{% trans "As is common practice with almost all professional websites this site uses cookies, which are
+                tiny files that are downloaded to your computer, to improve your experience." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">How We Use Cookies</h2>
+            <p>{% trans "We use cookies for a variety of reasons detailed below. Unfortunately in most cases there are
+                no industry standard options for disabling cookies without completely disabling the functionality and
+                features they add to this site." %}</p>
+
+            <p class="pt-8 text-sm italic">{% trans "Last updated: March 2026" %}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="text-center py-20 bg-white rounded-3xl premium-shadow border border-gray-100">
+    <div class="text-7xl mb-8 animate-bounce">☕</div>
+    <h3 class="text-3xl font-black text-gray-900 mb-4">وقت الاستراحة!</h3>
+    <p class="text-xl text-gray-600 mb-10 max-w-md mx-auto leading-relaxed">
+        لقد حققت تقدماً مذهلاً! يقترح المعلم الذكي أن تأخذ استراحة قصيرة لتجديد نشاطك الذهني.
+    </p>
+    <a href="{% url 'dashboard' %}"
+        class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-lg transition-transform active:scale-95">
+        العودة إلى لوحة التحكم
+    </a>
+</div>
+{% endblock %}

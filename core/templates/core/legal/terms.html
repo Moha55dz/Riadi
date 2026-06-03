@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Terms of Service" %} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4">
+    <div class="glass-card p-8 rounded-3xl premium-shadow">
+        <h1 class="text-3xl font-bold mb-8 text-gray-900">{% trans "Terms of Service" %}</h1>
+
+        <div class="prose prose-indigo max-w-none text-gray-600 space-y-6">
+            <p>{% trans "By accessing our website, you are agreeing to be bound by these terms of service, all
+                applicable laws and regulations, and agree that you are responsible for compliance with any applicable
+                local laws." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">1. Use License</h2>
+            <p>{% trans "Permission is granted to temporarily use the materials on Moalmi's website for personal,
+                non-commercial transitory viewing only." %}</p>
+
+            <h2 class="text-xl font-bold text-gray-800">2. Disclaimer</h2>
+            <p>{% trans "The materials on Moalmi's website are provided on an 'as is' basis. Moalmi makes no warranties,
+                expressed or implied." %}</p>
+
+            <p class="pt-8 text-sm italic">{% trans "Last updated: March 2026" %}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

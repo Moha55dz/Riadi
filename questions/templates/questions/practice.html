@@ -1,0 +1,72 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}Practice Session - Riadi{% endblock %}
+
+{% block content %}
+<div id="practice-container" class="max-w-3xl mx-auto">
+    <div class="bg-white p-4 sm:p-8 rounded-2xl shadow-xl border border-gray-100">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">تدريب</h2>
+            <span class="px-4 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">
+                {% if question.skill %}{{ question.skill.name }}{% else %}تدريب الرياضيات{% endif %}
+            </span>
+        </div>
+
+        <div id="question-content">
+            <div class="mb-8 p-6 bg-gray-50 rounded-xl border-l-4 border-indigo-500">
+                <p class="text-xl text-gray-800 leading-relaxed font-medium">{{ question.text }}</p>
+                {% if question.image %}
+                <img src="{{ question.image.url }}" alt="Question visual"
+                    class="mt-4 rounded-lg max-h-64 object-contain">
+                {% endif %}
+            </div>
+
+            <!-- Hint Zone -->
+            <div id="hints-area" class="mb-6"></div>
+
+            <div class="mb-6">
+                <button hx-get="{% url 'get_hint' question.id %}?order=1" hx-target="#hints-area" hx-swap="innerHTML"
+                    class="text-sm text-indigo-600 hover:text-indigo-800 underline focus:outline-none flex items-center">
+                    <svg class="h-4 w-4 me-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    هل تحتاج إلى تلميح؟
+                </button>
+            </div>
+
+            <form method="POST" action="{% url 'practice_submit' question.id %}"
+                hx-post="{% url 'practice_submit' question.id %}" hx-target="#practice-container" hx-swap="innerHTML"
+                class="space-y-4">
+                {% csrf_token %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {% for option in options %}
+                    <label
+                        class="relative flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                        <input type="radio" name="option" value="{{ option.id }}" class="opacity-0 absolute peer"
+                            required>
+                        <div
+                            class="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center peer-checked:border-indigo-600 peer-checked:bg-indigo-600 me-4 transition-all group-hover:border-indigo-400">
+                            <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+                        </div>
+                        <!-- prettier-ignore -->
+                        <span class="text-gray-700 font-medium flex-grow">{{ option.text }}</span>
+                        <div
+                            class="absolute inset-0 border-2 border-transparent peer-checked:border-indigo-600 rounded-xl pointer-events-none">
+                        </div>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button type="submit"
+                        class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-lg hover:shadow-indigo-200 transition-all transform active:scale-[0.98]">
+                        تحقق من الإجابة&nbsp;&rarr;
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

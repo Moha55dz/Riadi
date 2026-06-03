@@ -1,0 +1,1 @@
+web: gunicorn riadi_project.wsgi --log-file -

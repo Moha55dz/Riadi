@@ -1,0 +1,78 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}رياضي - معلم الرياضيات الذكي{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center py-12 text-center">
+    <div class="mb-8 relative">
+        <div
+            class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full blur opacity-25 animate-pulse">
+        </div>
+        <div class="relative bg-white p-6 rounded-full shadow-2xl">
+            <span class="text-6xl"><i class="fa-solid fa-brain text-indigo-600"></i></span>
+        </div>
+    </div>
+
+    <h1 class="text-4xl md:text-6xl font-black text-gray-900 mb-6 tracking-tight px-4">
+        أتقن الرياضيات مع <span
+            class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">رياضي</span>
+    </h1>
+
+    <p class="text-lg md:text-xl text-gray-600 max-w-2xl mb-10 leading-relaxed px-6">
+        معلم الرياضيات الشخصي الذكي الخاص بك. أتقن الرياضيات من خلال خطط دراسية مخصصة وتمارين تفاعلية.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center w-full px-8 sm:px-0 max-w-sm sm:max-w-none">
+        {% if user.is_authenticated %}
+        <a href="{% url 'assessment_start' %}"
+            class="w-full sm:w-auto px-10 py-4 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-700 shadow-2xl hover:shadow-indigo-200 transition-all transform hover:scale-105 active:scale-95 text-lg">
+            إجراء الاختبار
+        </a>
+        <a href="{% url 'dashboard' %}"
+            class="w-full sm:w-auto px-10 py-4 bg-white text-gray-700 font-bold rounded-2xl border-2 border-gray-100 hover:border-indigo-100 hover:bg-gray-50 transition-all text-lg mb-10 sm:mb-0">
+            لوحة التحكم
+        </a>
+        {% else %}
+        <a href="{% url 'register' %}"
+            class="w-full sm:w-auto px-10 py-4 bg-indigo-600 text-white font-bold rounded-2xl hover:bg-indigo-700 shadow-2xl hover:shadow-indigo-200 transition-all transform hover:scale-105 active:scale-95 text-lg">
+            ابدأ الآن مجاناً
+        </a>
+        <a href="{% url 'login' %}"
+            class="w-full sm:w-auto px-10 py-4 bg-white text-gray-700 font-bold rounded-2xl border-2 border-gray-100 hover:border-indigo-100 hover:bg-gray-50 transition-all text-lg mb-10 sm:mb-0">
+            تسجيل الدخول
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-20 max-w-5xl px-4">
+        <div class="p-8 bg-white rounded-3xl premium-shadow border border-gray-100">
+            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">تعلم تكيفي</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">نظامنا يحلل نقاط قوتك وضعفك لنقدم لك المسار الأمثل للتعلم.
+            </p>
+        </div>
+        <div class="p-8 bg-white rounded-3xl premium-shadow border border-gray-100">
+            <div
+                class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">ذكاء اصطناعي مكثف</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">مرشد ذكي يرافقك خطوة بخطوة ويشرح لك المفاهيم بطريقة مبسطة.
+            </p>
+        </div>
+        <div class="p-8 bg-white rounded-3xl premium-shadow border border-gray-100">
+            <div
+                class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3">تفاعل وتحفيز</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">نظام مكافآت وأوسمة يحفزك على التفوق والاستمرار في ممارسة
+                الرياضيات.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

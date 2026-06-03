@@ -1,0 +1,249 @@
+{% load i18n %}
+<!-- Riadi AI Tutor Floating Widget -->
+<div id="ai-tutor-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <!-- Chat Window (Hidden by default) -->
+    <div id="chat-window"
+        class="hidden w-96 max-w-[90vw] h-[500px] bg-white rounded-2xl shadow-2xl flex flex-col border border-indigo-100 overflow-hidden mb-4 transform transition-all duration-300 origin-bottom-right scale-95 opacity-0">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-4 text-white flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-xl"><i
+                        class="fa-solid fa-brain"></i></div>
+                <div>
+                    <h3 class="font-bold text-sm">رياضي - مرشدك الذكي</h3>
+                    <div class="flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] opacity-80 uppercase tracking-widest font-bold">وعي معرفي</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetChat()" title="بدء محادثة جديدة"
+                    class="text-white/60 hover:text-white transition p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+                <button onclick="toggleChat()" class="text-white/80 hover:text-white transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Controls/Settings -->
+        <div class="bg-gray-50 border-b border-gray-100 px-4 py-2 flex gap-2 overflow-x-auto no-scrollbar">
+            <select id="chat-level"
+                class="text-[10px] font-bold uppercase bg-white border border-gray-200 rounded-full px-2 py-1 text-gray-500 focus:outline-none focus:border-indigo-300">
+                <option value="step-by-step">خطوة بخطوة</option>
+                <option value="beginner">مبتدئ</option>
+                <option value="visual">مرئي</option>
+                <option value="fast">سريع</option>
+            </select>
+            <div class="flex items-center gap-2">
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="mentor-mode" class="sr-only peer" checked>
+                    <div
+                        class="w-7 h-4 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-indigo-600">
+                    </div>
+                </label>
+                <span class="text-[10px] font-bold text-gray-500 uppercase">وضع المرشد</span>
+            </div>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/30">
+            <!-- Messages will be injected here -->
+            <div class="flex justify-start">
+                <div
+                    class="bg-indigo-100 text-indigo-800 rounded-2xl rounded-tl-none p-3 max-w-[85%] text-sm shadow-sm">
+                    مرحباً! أنا رياضي، مرشدك للرياضيات بالذكاء الاصطناعي. لقد تابعت تقدمك. هل أنت مستعد للعمل معاً؟
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 bg-white border-t border-gray-100">
+            <div class="flex gap-2">
+                <input type="text" id="chat-input" placeholder="اسألني أي شيء..."
+                    class="flex-1 bg-gray-100 border-none rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <button onclick="sendMessage()" id="send-btn"
+                    class="bg-indigo-600 text-white p-2 rounded-xl hover:bg-indigo-700 transition shadow-lg shadow-indigo-100 disabled:opacity-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toggle Button -->
+    <button onclick="toggleChat()" id="chat-toggle"
+        class="group flex items-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-full shadow-xl transition-all duration-300 hover:scale-105 active:scale-95">
+        <span
+            class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 font-bold text-sm">اسأل
+            المرشد رياضي</span>
+        <div class="text-2xl"><i class="fa-solid fa-brain"></i></div>
+    </button>
+</div>
+
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    #chat-window.open {
+        display: flex !important;
+        animation: chatOpen 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes chatOpen {
+        from {
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+<script>
+    let isChatOpen = false;
+
+    function toggleChat() {
+        const win = document.getElementById('chat-window');
+        isChatOpen = !isChatOpen;
+        if (isChatOpen) {
+            win.classList.add('open');
+            loadHistory();
+        } else {
+            win.classList.remove('open');
+        }
+    }
+
+    async function loadHistory() {
+        try {
+            const response = await fetch('/ai_tutor/history/');
+            const data = await response.json();
+            const container = document.getElementById('chat-messages');
+
+            // Clear but keep initial message if empty? 
+            // Better to show full history
+            if (data.messages.length > 0) {
+                container.innerHTML = '';
+                data.messages.forEach(msg => appendMessage(msg.role, msg.content));
+            } else {
+                showInitialMessage();
+            }
+        } catch (e) { console.error('History load failed', e); }
+    }
+
+    function showInitialMessage() {
+        const container = document.getElementById('chat-messages');
+        container.innerHTML = `
+            <div class="flex justify-start">
+                <div class="bg-indigo-100 text-indigo-800 rounded-2xl rounded-tl-none p-3 max-w-[85%] text-sm shadow-sm">
+                    مرحباً! أنا رياضي، مرشدك للرياضيات بالذكاء الاصطناعي. لقد تابعت تقدمك. هل أنت مستعد للعمل معاً؟
+                </div>
+            </div>
+        `;
+    }
+
+    async function resetChat() {
+        if (!confirm("هل أنت متأكد من رغبتك في بدء محادثة جديدة؟ سيتم أرشفة تاريخ الجلسة الحالي.")) {
+            return;
+        }
+
+        try {
+            await fetch('/ai_tutor/reset/', { method: 'POST' });
+            showInitialMessage();
+        } catch (e) {
+            console.error('Reset failed', e);
+        }
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const btn = document.getElementById('send-btn');
+        const text = input.value.trim();
+        const level = document.getElementById('chat-level').value;
+        const mentorMode = document.getElementById('mentor-mode').checked;
+
+        if (!text) return;
+
+        input.value = '';
+        input.disabled = true;
+        btn.disabled = true;
+
+        appendMessage('user', text);
+        scrollToBottom();
+
+        // Loading state
+        const loadingId = 'loading-' + Date.now();
+        appendMessage('tutor', '...', loadingId);
+
+        try {
+            const response = await fetch('/ai_tutor/chat/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: text,
+                    level: level,
+                    mentor_mode: mentorMode
+                })
+            });
+            const data = await response.json();
+
+            // Remove loading and add real reply
+            document.getElementById(loadingId).remove();
+            appendMessage('assistant', data.reply);
+            scrollToBottom();
+        } catch (e) {
+            document.getElementById(loadingId).innerText = "Sorry, I had trouble connecting. Let's try again?";
+        } finally {
+            input.disabled = false;
+            btn.disabled = false;
+            input.focus();
+        }
+    }
+
+    function appendMessage(sender, text, id = null) {
+        const container = document.getElementById('chat-messages');
+        const div = document.createElement('div');
+        div.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+        if (id) div.id = id;
+
+        const inner = document.createElement('div');
+        if (sender === 'user') {
+            inner.className = "bg-indigo-600 text-white rounded-2xl rounded-tr-none p-3 max-w-[85%] text-sm shadow-md";
+        } else {
+            inner.className = "bg-white text-gray-800 border border-indigo-50 rounded-2xl rounded-tl-none p-3 max-w-[85%] text-sm shadow-sm";
+        }
+
+        inner.innerText = text;
+        div.appendChild(inner);
+        container.appendChild(div);
+        scrollToBottom();
+    }
+
+    function scrollToBottom() {
+        const container = document.getElementById('chat-messages');
+        container.scrollTop = container.scrollHeight;
+    }
+
+    document.getElementById('chat-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>

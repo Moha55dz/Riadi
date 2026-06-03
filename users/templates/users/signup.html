@@ -1,0 +1,108 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+
+{% block title %}Sign Up - Riadi{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">إنشاء حساب</h2>
+        <p class="text-gray-600">انضم إلى رياضي وابدأ في إتقان الرياضيات</p>
+    </div>
+
+    <form method="post" class="space-y-5">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div
+            class="{% if field.name == 'accept_policies' %}flex items-start space-x-3 rtl:space-x-reverse items-center bg-gray-50/50 p-4 rounded-xl border border-dashed border-gray-200{% endif %}">
+            {% if field.name == 'accept_policies' %}
+            <div class="flex items-center h-5">
+                {{ field }}
+            </div>
+            <div class="text-sm">
+                <label for="{{ field.id_for_label }}" class="font-medium text-gray-700 leading-tight cursor-pointer">
+                    I agree to the
+                    <a href="{% url 'privacy_policy' %}" target="_blank"
+                        class="text-indigo-600 hover:text-indigo-800 underline decoration-indigo-200 underline-offset-4">Privacy
+                        Policy</a>,
+                    <a href="{% url 'terms_of_service' %}" target="_blank"
+                        class="text-indigo-600 hover:text-indigo-800 underline decoration-indigo-200 underline-offset-4">Terms
+                        of Service</a>,
+                    <a href="{% url 'cookie_policy' %}" target="_blank"
+                        class="text-indigo-600 hover:text-indigo-800 underline decoration-indigo-200 underline-offset-4">Cookie
+                        Policy</a>, and
+                    <a href="{% url 'acceptable_use_policy' %}" target="_blank"
+                        class="text-indigo-600 hover:text-indigo-800 underline decoration-indigo-200 underline-offset-4">Acceptable
+                        Use Policy</a>.
+                </label>
+                {% for error in field.errors %}
+                <p class="mt-1 text-xs text-red-600 font-bold bg-red-50 p-1 rounded">{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% else %}
+            <label for="{{ field.id_for_label }}" class="block text-sm font-semibold text-gray-700 mb-1">
+                {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.help_text %}
+            <p class="mt-1 text-xs text-gray-500">{{ field.help_text }}</p>
+            {% endif %}
+            {% for error in field.errors %}
+            <p class="mt-1 text-xs text-red-600 font-medium">{{ error }}</p>
+            {% endfor %}
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg shadow-md hover:shadow-lg transition-all transform active:scale-[0.98] mt-4">
+            إنشاء حسابي
+        </button>
+    </form>
+
+    <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+        <p class="text-sm text-gray-600">
+            لديك حساب بالفعل؟
+            <a href="{% url 'login' %}" class="font-semibold text-indigo-600 hover:text-indigo-800">تسجيل الدخول</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    /* Styling for the untyped Django form inputs to match Tailwind styles */
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid #d1d5db;
+        outline: none;
+        transition: all 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+
+    /* Checkbox specific styling */
+    input[type="checkbox"] {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 0.25rem;
+        border-color: #d1d5db;
+        color: #4f46e5;
+        cursor: pointer;
+    }
+
+    input[type="checkbox"]:focus {
+        outline: 2px solid #4f46e5;
+        outline-offset: 2px;
+    }
+</style>
+{% endblock %}
