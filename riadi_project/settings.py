@@ -30,6 +30,10 @@ DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = ['*'] # Railway ستقوم بتعيين النطاق لاحقاً
 
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+SECURE_SSL_REDIRECT = True
+
 CSRF_TRUSTED_ORIGINS = ['https://*.up.railway.app']
 
 
